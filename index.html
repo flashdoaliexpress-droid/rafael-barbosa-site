@@ -1,0 +1,1556 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rafael Barbosa | Preparador Físico & Personal Trainer</title>
+    <meta name="description" content="Rafael Barbosa — Preparador Físico e Personal Trainer especializado em performance, condicionamento e ciência do treinamento. Consultoria online e presencial.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,400;0,600;0,700;0,800;0,900;1,900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        /* ============================
+           RESET & VARIABLES
+        ============================== */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --bg-primary:   #080808;
+            --bg-secondary: #101010;
+            --bg-card:      #141414;
+            --bg-card-hover:#1a1a1a;
+            --accent:       #C9A840;
+            --accent-light: #E2C46A;
+            --accent-dim:   rgba(201,168,64,0.12);
+            --accent-border:rgba(201,168,64,0.25);
+            --text-primary: #FFFFFF;
+            --text-muted:   #888888;
+            --text-body:    #AAAAAA;
+            --border-subtle:rgba(255,255,255,0.06);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        img {
+            display: block;
+            max-width: 100%;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        /* ============================
+           TYPOGRAPHY
+        ============================== */
+        h1, h2, h3, h4 {
+            font-family: 'Barlow Condensed', sans-serif;
+            text-transform: uppercase;
+            line-height: 1.05;
+            letter-spacing: 0.5px;
+        }
+
+        .section-tag {
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: 0.7rem;
+            font-weight: 600;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            color: var(--accent);
+            display: block;
+            margin-bottom: 14px;
+        }
+
+        .section-title {
+            font-size: clamp(2rem, 5vw, 3.6rem);
+            font-weight: 900;
+        }
+
+        /* ============================
+           LAYOUT
+        ============================== */
+        .container {
+            max-width: 1080px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        section {
+            padding: 100px 0;
+        }
+
+        /* ============================
+           BUTTONS
+        ============================== */
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--accent);
+            color: #080808;
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 800;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            padding: 19px 40px;
+            transition: background 0.25s, transform 0.25s;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary:hover {
+            background: var(--accent-light);
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid rgba(255,255,255,0.25);
+            color: var(--text-primary);
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            padding: 19px 40px;
+            transition: border-color 0.25s, color 0.25s, transform 0.25s;
+        }
+
+        .btn-outline:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+            transform: translateY(-2px);
+        }
+
+        /* ============================
+           NAVBAR
+        ============================== */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 22px 28px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            transition: padding 0.35s, background 0.35s, border-color 0.35s;
+            border-bottom: 1px solid transparent;
+        }
+
+        .navbar.scrolled {
+            background: rgba(8,8,8,0.96);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom-color: var(--border-subtle);
+            padding: 16px 28px;
+        }
+
+        .nav-logo {
+            font-family: 'Barlow Condensed', sans-serif;
+            font-weight: 900;
+            font-size: 1.25rem;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            color: var(--text-primary);
+        }
+
+        .nav-logo em {
+            font-style: normal;
+            color: var(--accent);
+        }
+
+        .hamburger {
+            background: none;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            padding: 6px;
+            z-index: 1002;
+        }
+
+        .hamburger span {
+            display: block;
+            width: 24px;
+            height: 1.5px;
+            background: var(--text-primary);
+            transition: all 0.3s ease;
+            transform-origin: center;
+        }
+
+        .hamburger.active span:nth-child(1) { transform: translateY(7.5px) rotate(45deg); }
+        .hamburger.active span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+        .hamburger.active span:nth-child(3) { transform: translateY(-7.5px) rotate(-45deg); }
+
+        .nav-drawer {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: min(300px, 85vw);
+            height: 100vh;
+            background: var(--bg-secondary);
+            border-left: 1px solid var(--border-subtle);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 60px 48px;
+            gap: 36px;
+            transition: right 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 1001;
+        }
+
+        .nav-drawer.open {
+            right: 0;
+        }
+
+        .nav-drawer a {
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--text-muted);
+            transition: color 0.25s;
+        }
+
+        .nav-drawer a:hover {
+            color: var(--accent);
+        }
+
+        .nav-drawer a.cta-nav {
+            color: var(--accent);
+            border-bottom: 1px solid var(--accent-border);
+            padding-bottom: 4px;
+        }
+
+        .nav-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.75);
+            z-index: 1000;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.4s;
+        }
+
+        .nav-overlay.show {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        /* ============================
+           HERO
+        ============================== */
+        .hero {
+            position: relative;
+            min-height: 100svh;
+            display: flex;
+            align-items: flex-end;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            background-image: url('Imagens Rafael/Imagem Hero.png');
+            background-size: cover;
+            background-position: center 20%;
+            filter: brightness(0.5) contrast(1.05);
+            transform: scale(1.02);
+            transition: transform 6s ease;
+        }
+
+        .hero-bg.loaded {
+            transform: scale(1);
+        }
+
+        .hero-vignette {
+            position: absolute;
+            inset: 0;
+            background:
+                linear-gradient(to top,  rgba(8,8,8,1)    0%,
+                                         rgba(8,8,8,0.65) 35%,
+                                         rgba(8,8,8,0.1)  70%,
+                                         transparent      100%),
+                linear-gradient(to right, rgba(8,8,8,0.5) 0%,
+                                          transparent      60%);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            padding: 0 28px 90px;
+            max-width: 680px;
+        }
+
+        .hero-eyebrow {
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 6px;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 18px;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: heroIn 0.8s 0.2s forwards ease;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.8rem, 9vw, 6rem);
+            font-weight: 900;
+            line-height: 0.95;
+            margin-bottom: 22px;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: heroIn 0.8s 0.4s forwards ease;
+        }
+
+        .hero h1 em {
+            font-style: italic;
+            color: var(--accent);
+        }
+
+        .hero-desc {
+            font-size: 0.95rem;
+            color: rgba(255,255,255,0.68);
+            line-height: 1.75;
+            max-width: 480px;
+            margin-bottom: 40px;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: heroIn 0.8s 0.6s forwards ease;
+        }
+
+        .hero-btns {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: heroIn 0.8s 0.8s forwards ease;
+        }
+
+        @keyframes heroIn {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hero-scroll {
+            position: absolute;
+            bottom: 36px;
+            right: 28px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            opacity: 0;
+            animation: heroIn 1s 1.2s forwards ease;
+        }
+
+        .hero-scroll span {
+            font-size: 0.6rem;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: rgba(255,255,255,0.35);
+            writing-mode: vertical-rl;
+        }
+
+        .scroll-bar {
+            width: 1px;
+            height: 56px;
+            overflow: hidden;
+            background: rgba(255,255,255,0.1);
+        }
+
+        .scroll-bar::after {
+            content: '';
+            display: block;
+            width: 100%;
+            height: 100%;
+            background: var(--accent);
+            animation: scrollAnim 2s infinite ease;
+        }
+
+        @keyframes scrollAnim {
+            0%   { transform: translateY(-100%); }
+            100% { transform: translateY(100%); }
+        }
+
+        /* ============================
+           NUMBERS STRIP
+        ============================== */
+        .numbers-strip {
+            background: var(--bg-secondary);
+            border-top: 1px solid var(--border-subtle);
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .numbers-strip .container {
+            padding-top: 0;
+            padding-bottom: 0;
+        }
+
+        .numbers-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+        }
+
+        .number-item {
+            padding: 44px 28px;
+            text-align: center;
+            border-right: 1px solid var(--border-subtle);
+        }
+
+        .number-item:last-child {
+            border-right: none;
+        }
+
+        .number-val {
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: 3.2rem;
+            font-weight: 900;
+            color: var(--accent);
+            line-height: 1;
+            display: block;
+        }
+
+        .number-label {
+            font-size: 0.7rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-top: 6px;
+            display: block;
+        }
+
+        /* ============================
+           SOBRE
+        ============================== */
+        .sobre {
+            background: var(--bg-primary);
+        }
+
+        .sobre-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.1fr;
+            gap: 72px;
+            align-items: center;
+        }
+
+        .sobre-visual {
+            position: relative;
+        }
+
+        .sobre-img {
+            width: 100%;
+            aspect-ratio: 3/4;
+            object-fit: cover;
+            object-position: center top;
+        }
+
+        .sobre-frame {
+            position: absolute;
+            bottom: -18px;
+            right: -18px;
+            width: 55%;
+            height: 55%;
+            border: 1.5px solid var(--accent-border);
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .cref-tag {
+            position: absolute;
+            bottom: 24px;
+            left: -20px;
+            background: var(--accent);
+            color: #080808;
+            font-family: 'Barlow Condensed', sans-serif;
+            font-weight: 800;
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            padding: 10px 18px;
+            white-space: nowrap;
+        }
+
+        .sobre-text .section-title {
+            margin-bottom: 24px;
+        }
+
+        .sobre-text p {
+            color: var(--text-body);
+            line-height: 1.8;
+            font-size: 0.92rem;
+            margin-bottom: 14px;
+        }
+
+        .sobre-text p strong {
+            color: var(--accent-light);
+            font-weight: 500;
+        }
+
+        .sobre-highlight {
+            margin-top: 28px;
+            padding: 20px 24px;
+            border-left: 2px solid var(--accent);
+            background: var(--accent-dim);
+        }
+
+        .sobre-highlight p {
+            font-size: 0.9rem;
+            color: rgba(255,255,255,0.7);
+            line-height: 1.65;
+            margin: 0;
+            font-style: italic;
+        }
+
+        /* ============================
+           METODOLOGIA
+        ============================== */
+        .metodologia {
+            background: var(--bg-secondary);
+        }
+
+        .metodologia-header {
+            text-align: center;
+            margin-bottom: 64px;
+        }
+
+        .metodologia-header .section-title {
+            margin-bottom: 16px;
+        }
+
+        .metodologia-header p {
+            color: var(--text-body);
+            font-size: 0.92rem;
+            line-height: 1.75;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .steps-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2px;
+        }
+
+        .step-card {
+            background: var(--bg-card);
+            padding: 48px 44px;
+            position: relative;
+            overflow: hidden;
+            transition: background 0.3s;
+        }
+
+        .step-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 2px;
+            height: 0;
+            background: var(--accent);
+            transition: height 0.4s ease;
+        }
+
+        .step-card:hover {
+            background: var(--bg-card-hover);
+        }
+
+        .step-card:hover::after {
+            height: 100%;
+        }
+
+        .step-num {
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: 6rem;
+            font-weight: 900;
+            color: rgba(201,168,64,0.06);
+            line-height: 1;
+            position: absolute;
+            top: 16px;
+            right: 24px;
+            user-select: none;
+        }
+
+        .step-icon {
+            width: 30px;
+            height: 30px;
+            margin-bottom: 14px;
+            color: var(--accent);
+        }
+
+        .step-icon svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        .step-card h3 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .step-card p {
+            font-size: 0.88rem;
+            color: var(--text-body);
+            line-height: 1.75;
+        }
+
+        /* ============================
+           SERVIÇOS
+        ============================== */
+        .servicos {
+            background: var(--bg-primary);
+        }
+
+        .servicos-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .servicos-header .section-title {
+            margin-bottom: 0;
+        }
+
+        .servicos-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2px;
+        }
+
+        .servico-card {
+            background: var(--bg-card);
+            padding: 40px 32px;
+            border-bottom: 2px solid transparent;
+            transition: background 0.3s, border-color 0.3s, transform 0.3s;
+        }
+
+        .servico-card:hover {
+            background: var(--bg-card-hover);
+            border-bottom-color: var(--accent);
+            transform: translateY(-4px);
+        }
+
+        .servico-icon {
+            width: 34px;
+            height: 34px;
+            margin-bottom: 20px;
+            display: block;
+            color: var(--accent);
+        }
+
+        .servico-icon svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        .servico-card h3 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--accent);
+            margin-bottom: 12px;
+            letter-spacing: 1px;
+        }
+
+        .servico-card p {
+            font-size: 0.85rem;
+            color: var(--text-body);
+            line-height: 1.75;
+        }
+
+        /* ============================
+           RESULTADOS / PROVAS SOCIAIS
+        ============================== */
+        .resultados {
+            background: var(--bg-secondary);
+        }
+
+        .resultados-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .resultados-header .section-title {
+            margin-bottom: 14px;
+        }
+
+        .resultados-header p {
+            color: var(--text-body);
+            font-size: 0.92rem;
+            line-height: 1.75;
+            max-width: 480px;
+            margin: 0 auto;
+        }
+
+        .training-banner {
+            position: relative;
+            margin-bottom: 64px;
+            overflow: hidden;
+        }
+
+        .training-banner img {
+            width: 100%;
+            max-height: 480px;
+            object-fit: cover;
+            object-position: center center;
+            filter: brightness(0.65);
+        }
+
+        .training-banner-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(100deg, rgba(8,8,8,0.85) 0%, rgba(8,8,8,0.2) 65%, transparent 100%);
+        }
+
+        .training-banner-text {
+            position: absolute;
+            top: 50%;
+            left: 7%;
+            transform: translateY(-50%);
+            max-width: 420px;
+        }
+
+        .training-banner-text h3 {
+            font-size: clamp(1.6rem, 4vw, 2.8rem);
+            font-weight: 900;
+            margin-bottom: 12px;
+        }
+
+        .training-banner-text p {
+            font-size: 0.9rem;
+            color: rgba(255,255,255,0.7);
+            line-height: 1.7;
+        }
+
+        .depoimentos-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+        }
+
+        .depoimento {
+            background: var(--bg-card);
+            padding: 36px 30px;
+            position: relative;
+        }
+
+        .depoimento-quote {
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: 5rem;
+            line-height: 1;
+            color: var(--accent);
+            opacity: 0.12;
+            position: absolute;
+            top: 10px;
+            left: 22px;
+            user-select: none;
+        }
+
+        .depoimento-stars {
+            color: var(--accent);
+            font-size: 0.75rem;
+            letter-spacing: 2px;
+            margin-bottom: 14px;
+        }
+
+        .depoimento p {
+            font-size: 0.88rem;
+            color: var(--text-body);
+            line-height: 1.75;
+            font-style: italic;
+            margin-bottom: 24px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .depoimento-autor {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .autor-avatar {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: var(--accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Barlow Condensed', sans-serif;
+            font-weight: 800;
+            font-size: 1rem;
+            color: #080808;
+            flex-shrink: 0;
+        }
+
+        .autor-info strong {
+            display: block;
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .autor-info span {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        /* ============================
+           DIFERENCIAL
+        ============================== */
+        .diferencial {
+            background: var(--bg-primary);
+        }
+
+        .diferencial-grid {
+            display: grid;
+            grid-template-columns: 1.05fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        .diferencial-text .section-title {
+            margin-bottom: 40px;
+        }
+
+        .check-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+        }
+
+        .check-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+            padding: 20px 0;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .check-list li:first-child {
+            border-top: 1px solid var(--border-subtle);
+        }
+
+        .check-box {
+            width: 22px;
+            height: 22px;
+            border: 1px solid var(--accent-border);
+            background: var(--accent-dim);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .check-box svg {
+            width: 11px;
+            height: 11px;
+        }
+
+        .check-content strong {
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: 1rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-primary);
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .check-content p {
+            font-size: 0.85rem;
+            color: var(--text-body);
+            line-height: 1.65;
+        }
+
+        .diferencial-visual {
+            position: relative;
+        }
+
+        .diferencial-visual::before {
+            content: '';
+            position: absolute;
+            top: -16px;
+            left: -16px;
+            right: 16px;
+            bottom: 16px;
+            border: 1.5px solid var(--accent-border);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .diferencial-visual img {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            max-height: 580px;
+            object-fit: cover;
+            object-position: center top;
+        }
+
+        /* ============================
+           CTA FINAL
+        ============================== */
+        .cta-final {
+            background: #060606;
+            text-align: center;
+            padding: 130px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-watermark {
+            position: absolute;
+            font-family: 'Barlow Condensed', sans-serif;
+            font-weight: 900;
+            font-size: 20vw;
+            color: rgba(255,255,255,0.018);
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            white-space: nowrap;
+            pointer-events: none;
+            user-select: none;
+            line-height: 1;
+        }
+
+        .cta-final h2 {
+            font-size: clamp(2.4rem, 7vw, 5.2rem);
+            font-weight: 900;
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .cta-final h2 em {
+            font-style: italic;
+            color: var(--accent);
+        }
+
+        .cta-final p {
+            font-size: 0.95rem;
+            color: var(--text-body);
+            max-width: 520px;
+            margin: 0 auto 52px;
+            line-height: 1.75;
+            position: relative;
+            z-index: 1;
+        }
+
+        .cta-btns {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 14px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .cta-btns .btn-primary,
+        .cta-btns .btn-outline {
+            min-width: 340px;
+        }
+
+        /* ============================
+           FOOTER
+        ============================== */
+        .footer {
+            background: #040404;
+            border-top: 1px solid var(--border-subtle);
+            padding: 64px 0 36px;
+            text-align: center;
+        }
+
+        .footer-logo {
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: 1.4rem;
+            font-weight: 900;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+
+        .footer-logo em {
+            font-style: normal;
+            color: var(--accent);
+        }
+
+        .footer-sub {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            margin-bottom: 36px;
+            letter-spacing: 0.5px;
+        }
+
+        .footer-links {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 36px;
+            margin-bottom: 48px;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-muted);
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            transition: color 0.25s;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent);
+        }
+
+        .footer-links svg {
+            width: 18px;
+            height: 18px;
+        }
+
+        .footer-line {
+            width: 100%;
+            height: 1px;
+            background: var(--border-subtle);
+            margin-bottom: 28px;
+        }
+
+        .footer-copy {
+            font-size: 0.72rem;
+            color: rgba(255,255,255,0.15);
+            letter-spacing: 1px;
+        }
+
+        /* ============================
+           SCROLL ANIMATIONS
+        ============================== */
+        .reveal {
+            opacity: 0;
+            transform: translateY(32px);
+            transition: opacity 0.65s ease, transform 0.65s ease;
+        }
+
+        .reveal.in {
+            opacity: 1;
+            transform: none;
+        }
+
+        .reveal-d1 { transition-delay: 0.08s; }
+        .reveal-d2 { transition-delay: 0.16s; }
+        .reveal-d3 { transition-delay: 0.24s; }
+        .reveal-d4 { transition-delay: 0.32s; }
+        .reveal-d5 { transition-delay: 0.40s; }
+        .reveal-d6 { transition-delay: 0.48s; }
+
+        /* ============================
+           RESPONSIVE
+        ============================== */
+        @media (max-width: 900px) {
+            .servicos-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            section {
+                padding: 72px 0;
+            }
+
+            .sobre-grid,
+            .diferencial-grid {
+                grid-template-columns: 1fr;
+                gap: 48px;
+            }
+
+            .sobre-frame { display: none; }
+
+            .cref-tag {
+                left: 0;
+            }
+
+            .steps-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .servicos-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .depoimentos-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .numbers-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .number-item {
+                border-right: none;
+                border-bottom: 1px solid var(--border-subtle);
+                padding: 32px 20px;
+            }
+
+            .number-item:last-child {
+                border-bottom: none;
+            }
+
+            .training-banner-text {
+                position: relative;
+                top: auto;
+                left: auto;
+                transform: none;
+                max-width: 100%;
+                padding: 28px 24px;
+                background: linear-gradient(to top, rgba(8,8,8,0.9), transparent);
+            }
+
+            .training-banner-overlay {
+                background: rgba(8,8,8,0.55);
+            }
+
+            .diferencial-visual {
+                display: none;
+            }
+
+            .cta-btns .btn-primary,
+            .cta-btns .btn-outline {
+                min-width: unset;
+                width: 100%;
+                max-width: 380px;
+            }
+
+            .hero-content {
+                padding-bottom: 72px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .footer-links {
+                flex-direction: column;
+                gap: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ======= NAVBAR ======= -->
+    <nav class="navbar" id="navbar">
+        <a href="#" class="nav-logo">Rafael <em>Barbosa</em></a>
+        <button class="hamburger" id="hamburger" aria-label="Abrir menu" aria-expanded="false">
+            <span></span><span></span><span></span>
+        </button>
+    </nav>
+
+    <div class="nav-overlay" id="navOverlay"></div>
+    <nav class="nav-drawer" id="navDrawer" aria-label="Menu de navegação">
+        <a href="#sobre">Sobre</a>
+        <a href="#metodologia">Metodologia</a>
+        <a href="#servicos">Serviços</a>
+        <a href="#resultados">Resultados</a>
+        <a href="#diferencial">Diferencial</a>
+        <a href="https://api.whatsapp.com/send/?phone=%2B55021997368195&text&type=phone_number&app_absent=0" class="cta-nav" target="_blank" rel="noopener">WhatsApp</a>
+    </nav>
+
+    <!-- ======= HERO ======= -->
+    <section class="hero" id="inicio">
+        <div class="hero-bg" id="heroBg"></div>
+        <div class="hero-vignette"></div>
+        <div class="hero-content">
+            <span class="hero-eyebrow">Rafael Barbosa — Preparador Físico & Personal Trainer</span>
+            <h1>ELEVE SEU<br><em>DESEMPENHO</em><br>AO LIMITE.</h1>
+            <p class="hero-desc">Metodologia científica, individualizada e baseada em dados para atletas e praticantes de atividade física que querem performance real — online e presencial.</p>
+            <div class="hero-btns">
+                <a href="https://api.whatsapp.com/send/?phone=%2B55021997368195&text&type=phone_number&app_absent=0" class="btn-primary" target="_blank" rel="noopener">QUERO EVOLUIR AGORA</a>
+                <a href="#sobre" class="btn-outline">CONHECER O MÉTODO</a>
+            </div>
+        </div>
+        <div class="hero-scroll">
+            <div class="scroll-bar"></div>
+            <span>scroll</span>
+        </div>
+    </section>
+
+    <!-- ======= NUMBERS STRIP ======= -->
+    <div class="numbers-strip">
+        <div class="container">
+            <div class="numbers-grid">
+                <div class="number-item reveal">
+                    <span class="number-val">+100</span>
+                    <span class="number-label">Alunos Atendidos</span>
+                </div>
+                <div class="number-item reveal reveal-d2">
+                    <span class="number-val">3+</span>
+                    <span class="number-label">Anos de Experiência</span>
+                </div>
+                <div class="number-item reveal reveal-d4">
+                    <span class="number-val">100%</span>
+                    <span class="number-label">Foco no Seu Resultado</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ======= SOBRE ======= -->
+    <section class="sobre" id="sobre">
+        <div class="container">
+            <div class="sobre-grid">
+                <div class="sobre-visual reveal">
+                    <img src="Imagens Rafael/Imagem Sobre.jpg" alt="Rafael Barbosa — Preparador Físico" class="sobre-img">
+                    <div class="sobre-frame"></div>
+                    <div class="cref-tag">CREF 068586-G/RJ</div>
+                </div>
+                <div class="sobre-text reveal reveal-d3">
+                    <span class="section-tag">Sobre</span>
+                    <h2 class="section-title">QUEM É<br>RAFAEL BARBOSA?</h2>
+                    <p>Sou <strong>Preparador Físico e Personal Trainer</strong> registrado no CREF, especializado em elevar o desempenho de atletas amadores e profissionais. Minha atuação combina ciência do treinamento com acompanhamento próximo e humanizado.</p>
+                    <p>Trabalho com <strong>preparação física e fisiológica completa</strong>: da avaliação ao plano de treino, do acompanhamento diário aos relatórios e dashboards que mostram sua evolução com clareza.</p>
+                    <p>Atendo tanto de forma <strong>presencial quanto online</strong>, garantindo o mesmo nível de qualidade, atenção e resultado independente da modalidade escolhida.</p>
+                    <div class="sobre-highlight">
+                        <p>"Meu diferencial está na união entre ciência e prática — cada treino tem um propósito, cada dado tem um significado, e cada aluno tem um plano único."</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ======= METODOLOGIA ======= -->
+    <section class="metodologia" id="metodologia">
+        <div class="container">
+            <div class="metodologia-header reveal">
+                <span class="section-tag">Metodologia</span>
+                <h2 class="section-title">COMO EU TRABALHO?</h2>
+                <p>Um processo estruturado, científico e adaptado à sua realidade — do diagnóstico inicial à evolução contínua e monitorada.</p>
+            </div>
+            <div class="steps-grid">
+                <div class="step-card reveal">
+                    <div class="step-num">01</div>
+                    <div class="step-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><line x1="9" y1="12" x2="15" y2="12"/><line x1="9" y1="16" x2="13" y2="16"/></svg></div>
+                    <h3>Avaliação Completa</h3>
+                    <p>Faço uma análise detalhada do seu histórico, objetivos, capacidades físicas e limitações. Esse diagnóstico é a base para criar uma estratégia precisa e eficaz para você.</p>
+                </div>
+                <div class="step-card reveal reveal-d2">
+                    <div class="step-num">02</div>
+                    <div class="step-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div>
+                    <h3>Plano Individualizado</h3>
+                    <p>Desenvolvo um programa de treinamento sob medida, com periodização inteligente e adaptada à sua rotina, nível e objetivo. Nada de receita genérica — é feito para você.</p>
+                </div>
+                <div class="step-card reveal reveal-d1">
+                    <div class="step-num">03</div>
+                    <div class="step-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></div>
+                    <h3>Relatórios & Dashboards</h3>
+                    <p>Monitoro sua evolução com relatórios e dashboards personalizados. Cada avanço é visível, cada dado informa os próximos ajustes — treinamento baseado em evidências reais.</p>
+                </div>
+                <div class="step-card reveal reveal-d3">
+                    <div class="step-num">04</div>
+                    <div class="step-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0114.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0020.49 15"/></svg></div>
+                    <h3>Acompanhamento Contínuo</h3>
+                    <p>Estou junto com você em cada fase. Faço ajustes estratégicos baseados nos seus resultados para garantir progressão constante, segura e sustentável ao longo do tempo.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ======= SERVIÇOS ======= -->
+    <section class="servicos" id="servicos">
+        <div class="container">
+            <div class="servicos-header reveal">
+                <span class="section-tag">Serviços</span>
+                <h2 class="section-title">O QUE POSSO FAZER POR VOCÊ</h2>
+            </div>
+            <div class="servicos-grid">
+                <div class="servico-card reveal">
+                    <span class="servico-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 6.5h11M6.5 17.5h11M3 10h18M3 14h18M5 10v4M19 10v4M2 10v4M22 10v4"/></svg></span>
+                    <h3>Preparação Física & Fisiológica</h3>
+                    <p>Desenvolvimento completo das capacidades físicas — força, resistência, velocidade e potência — com base científica e fisiológica avançada para atletas e praticantes.</p>
+                </div>
+                <div class="servico-card reveal reveal-d1">
+                    <span class="servico-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></span>
+                    <h3>Personal Presencial</h3>
+                    <p>Acompanhamento individual direto, com atenção total à execução, postura e progressão. Cada sessão é planejada para maximizar seu resultado de forma segura e eficiente.</p>
+                </div>
+                <div class="servico-card reveal reveal-d2">
+                    <span class="servico-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></span>
+                    <h3>Consultoria Online</h3>
+                    <p>Treino completo e personalizado com suporte contínuo, independente de onde você esteja. Toda a qualidade do presencial adaptada à sua realidade e rotina.</p>
+                </div>
+                <div class="servico-card reveal reveal-d3">
+                    <span class="servico-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
+                    <h3>Prevenção de Lesões</h3>
+                    <p>Programas que respeitam os limites do seu corpo, fortalecem regiões vulneráveis e reduzem drasticamente o risco de lesões — no esporte ou no dia a dia.</p>
+                </div>
+                <div class="servico-card reveal reveal-d4">
+                    <span class="servico-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg></span>
+                    <h3>Melhoria do Condicionamento</h3>
+                    <p>Protocolos específicos para elevar seu condicionamento físico geral — mais disposição, menos cansaço e melhor desempenho em todas as suas atividades.</p>
+                </div>
+                <div class="servico-card reveal reveal-d5">
+                    <span class="servico-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/><line x1="9" y1="9" x2="9" y2="21"/></svg></span>
+                    <h3>Relatórios & Dashboards</h3>
+                    <p>Acompanhamento visual da sua evolução com relatórios detalhados e dashboards personalizados. Você enxerga seu progresso com dados claros e precisos.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ======= RESULTADOS / PROVAS SOCIAIS ======= -->
+    <section class="resultados" id="resultados">
+        <div class="container">
+            <div class="resultados-header reveal">
+                <span class="section-tag">Provas Sociais</span>
+                <h2 class="section-title">RESULTADOS DOS MEUS ALUNOS</h2>
+                <p>Cada evolução tem uma história por trás. Acompanhamento próximo, método e dedicação — é assim que os resultados acontecem.</p>
+            </div>
+        </div>
+        <div class="training-banner reveal">
+            <img src="Imagens Rafael/Imagem Complementar.png" alt="Rafael treinando aluno presencialmente">
+            <div class="training-banner-overlay"></div>
+            <div class="training-banner-text">
+                <h3>TREINAMENTO COM PROPÓSITO E PRESENÇA</h3>
+                <p>Cada sessão é cuidadosamente planejada e acompanhada, garantindo técnica, segurança e evolução constante — do primeiro treino em diante.</p>
+            </div>
+        </div>
+        <div class="container">
+            <div class="depoimentos-grid">
+                <div class="depoimento reveal">
+                    <div class="depoimento-quote">"</div>
+                    <div class="depoimento-stars">★★★★★</div>
+                    <p>"Comecei com o Rafael sem nunca ter treinado de forma séria. Em 3 meses percebi uma evolução absurda no condicionamento e na disposição do dia a dia. Método que realmente funciona."</p>
+                    <div class="depoimento-autor">
+                        <div class="autor-avatar">M</div>
+                        <div class="autor-info">
+                            <strong>Marcos A.</strong>
+                            <span>Consultoria Online</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="depoimento reveal reveal-d2">
+                    <div class="depoimento-quote">"</div>
+                    <div class="depoimento-stars">★★★★★</div>
+                    <p>"O diferencial do Rafael são os relatórios e dashboards. Eu enxergava minha evolução de forma visual, o que me mantinha motivada e comprometida. Recomendo de olhos fechados!"</p>
+                    <div class="depoimento-autor">
+                        <div class="autor-avatar">A</div>
+                        <div class="autor-info">
+                            <strong>Ana L.</strong>
+                            <span>Personal Presencial</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="depoimento reveal reveal-d4">
+                    <div class="depoimento-quote">"</div>
+                    <div class="depoimento-stars">★★★★★</div>
+                    <p>"Tive uma lesão no joelho e o Rafael foi fundamental na minha recuperação. Hoje treino com segurança e confiança. Profissional extremamente competente e atencioso."</p>
+                    <div class="depoimento-autor">
+                        <div class="autor-avatar">R</div>
+                        <div class="autor-info">
+                            <strong>Ricardo S.</strong>
+                            <span>Prevenção de Lesões</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ======= DIFERENCIAL ======= -->
+    <section class="diferencial" id="diferencial">
+        <div class="container">
+            <div class="diferencial-grid">
+                <div class="diferencial-text">
+                    <span class="section-tag reveal">Diferencial</span>
+                    <h2 class="section-title reveal reveal-d1">POR QUE TREINAR<br>COM O RAFAEL?</h2>
+                    <ul class="check-list">
+                        <li class="reveal">
+                            <div class="check-box">
+                                <svg viewBox="0 0 12 12" fill="none"><path d="M1 6L4.5 9.5L11 2.5" stroke="#C9A840" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                            </div>
+                            <div class="check-content">
+                                <strong>Metodologia científica e individualizada</strong>
+                                <p>Nada genérico. Cada plano é desenvolvido com base na sua fisiologia, histórico e objetivo específico — feito para você, só para você.</p>
+                            </div>
+                        </li>
+                        <li class="reveal reveal-d1">
+                            <div class="check-box">
+                                <svg viewBox="0 0 12 12" fill="none"><path d="M1 6L4.5 9.5L11 2.5" stroke="#C9A840" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                            </div>
+                            <div class="check-content">
+                                <strong>Preparação fisiológica completa</strong>
+                                <p>Atuo no desenvolvimento físico e fisiológico de forma integrada, elevando força, condicionamento e performance com inteligência.</p>
+                            </div>
+                        </li>
+                        <li class="reveal reveal-d2">
+                            <div class="check-box">
+                                <svg viewBox="0 0 12 12" fill="none"><path d="M1 6L4.5 9.5L11 2.5" stroke="#C9A840" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                            </div>
+                            <div class="check-content">
+                                <strong>Evolução visível com dados reais</strong>
+                                <p>Relatórios e dashboards personalizados que mostram exatamente onde você está e para onde está indo — sem achismo, só ciência.</p>
+                            </div>
+                        </li>
+                        <li class="reveal reveal-d3">
+                            <div class="check-box">
+                                <svg viewBox="0 0 12 12" fill="none"><path d="M1 6L4.5 9.5L11 2.5" stroke="#C9A840" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                            </div>
+                            <div class="check-content">
+                                <strong>Experiência em alto rendimento</strong>
+                                <p>Vivência com atletas de alto nível, trazendo para cada aluno as melhores práticas e protocolos do esporte profissional.</p>
+                            </div>
+                        </li>
+                        <li class="reveal reveal-d4">
+                            <div class="check-box">
+                                <svg viewBox="0 0 12 12" fill="none"><path d="M1 6L4.5 9.5L11 2.5" stroke="#C9A840" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                            </div>
+                            <div class="check-content">
+                                <strong>Online ou presencial — mesma qualidade</strong>
+                                <p>Seja qual for a sua realidade, garanto o mesmo nível de atenção, estrutura e resultado em ambas as modalidades de atendimento.</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+                <div class="diferencial-visual reveal reveal-d3">
+                    <img src="Imagens Rafael/Imagem Hero.png" alt="Rafael Barbosa em campo de treinamento">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ======= CTA FINAL ======= -->
+    <section class="cta-final">
+        <div class="cta-watermark">PERFORMANCE</div>
+        <div class="container">
+            <h2 class="reveal">PRONTO PARA EVOLUIR<br>DE <em>VERDADE?</em></h2>
+            <p class="reveal reveal-d2">Não espere o momento perfeito. Com método, ciência e acompanhamento próximo, vamos construir juntos a melhor versão da sua performance — começando agora.</p>
+            <div class="cta-btns reveal reveal-d3">
+                <a href="https://api.whatsapp.com/send/?phone=%2B55021997368195&text&type=phone_number&app_absent=0" class="btn-primary" target="_blank" rel="noopener">COMEÇAR AGORA</a>
+                <a href="https://api.whatsapp.com/send/?phone=%2B55021997368195&text&type=phone_number&app_absent=0" class="btn-outline" target="_blank" rel="noopener">FALAR COM O RAFAEL</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ======= FOOTER ======= -->
+    <footer class="footer">
+        <div class="container">
+            <p class="footer-logo">Rafael <em>Barbosa</em></p>
+            <p class="footer-sub">Preparador Físico & Personal Trainer · Performance com ciência e dedicação.</p>
+            <div class="footer-links">
+                <a href="https://www.instagram.com/rafael.jsb" target="_blank" rel="noopener">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+                        <circle cx="12" cy="12" r="4"/>
+                        <circle cx="17.5" cy="6.5" r="0.5" fill="currentColor" stroke="none"/>
+                    </svg>
+                    @rafael.jsb
+                </a>
+                <a href="https://api.whatsapp.com/send/?phone=%2B55021997368195&text&type=phone_number&app_absent=0" target="_blank" rel="noopener">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+                    </svg>
+                    WhatsApp
+                </a>
+            </div>
+            <div class="footer-line"></div>
+            <p class="footer-copy">© 2026 Rafael Barbosa. Todos os direitos reservados. · CREF 068586-G/RJ</p>
+        </div>
+    </footer>
+
+    <script>
+        // ── Navbar scroll ──────────────────────────
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            navbar.classList.toggle('scrolled', window.scrollY > 60);
+        }, { passive: true });
+
+        // ── Hero BG subtle zoom ────────────────────
+        const heroBg = document.getElementById('heroBg');
+        window.addEventListener('load', () => {
+            heroBg.classList.add('loaded');
+        });
+
+        // ── Mobile menu ────────────────────────────
+        const hamburger = document.getElementById('hamburger');
+        const navDrawer  = document.getElementById('navDrawer');
+        const navOverlay = document.getElementById('navOverlay');
+
+        function openMenu() {
+            hamburger.classList.add('active');
+            hamburger.setAttribute('aria-expanded', 'true');
+            navDrawer.classList.add('open');
+            navOverlay.classList.add('show');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeMenu() {
+            hamburger.classList.remove('active');
+            hamburger.setAttribute('aria-expanded', 'false');
+            navDrawer.classList.remove('open');
+            navOverlay.classList.remove('show');
+            document.body.style.overflow = '';
+        }
+
+        hamburger.addEventListener('click', () => {
+            navDrawer.classList.contains('open') ? closeMenu() : openMenu();
+        });
+
+        navOverlay.addEventListener('click', closeMenu);
+
+        navDrawer.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', closeMenu);
+        });
+
+        // ── Scroll reveal ──────────────────────────
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('in');
+                    revealObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+        document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+        // ── Smooth scroll for anchor links ─────────
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    e.preventDefault();
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
